@@ -1,0 +1,20 @@
+{
+  "name": "bedrock-agentcore-evals",
+  "version": "0.1.0",
+  "bin": { "cdk": "bin/cdk.js" },
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1106.1",
+    "typescript": "~5.9.3",
+    "@types/node": "22.15.18"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.238.0",
+    "constructs": "^10.0.0",
+    "source-map-support": "^0.5.21"
+  }
+}

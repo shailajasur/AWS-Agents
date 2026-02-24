@@ -1,0 +1,35 @@
+# CDK
+cdk/node_modules/
+cdk/cdk.out/
+cdk/bin/*.js
+cdk/bin/*.d.ts
+cdk/lib/*.js
+cdk/lib/*.d.ts
+
+# Python installed packages (run deploy.bat to reinstall before deploying)
+lambdas/travel_agent/boto3/
+lambdas/travel_agent/botocore/
+lambdas/travel_agent/strands/
+lambdas/travel_agent/strands_tools/
+lambdas/travel_agent/opentelemetry/
+lambdas/travel_agent/openinference/
+lambdas/travel_agent/wrapt/
+lambdas/travel_agent/bin/
+lambdas/travel_agent/*.dist-info/
+lambdas/travel_agent/six.py
+lambdas/travel_agent/typing_extensions.py
+
+lambdas/eval_trigger/boto3/
+lambdas/eval_trigger/botocore/
+lambdas/eval_trigger/bin/
+lambdas/eval_trigger/*.dist-info/
+lambdas/eval_trigger/six.py
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# OS
+.DS_Store
+Thumbs.db

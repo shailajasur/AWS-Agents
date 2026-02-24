@@ -1,0 +1,11 @@
+# Strands agentic framework
+strands-agents>=0.1.8
+
+# AWS Distro for OpenTelemetry (ADOT) — auto-instruments Lambda + Strands
+aws-opentelemetry-distro>=0.9.0
+
+# OTLP HTTP exporter (traces → X-Ray, logs/events → CloudWatch)
+opentelemetry-exporter-otlp-proto-http>=1.25.0
+
+# Pinned boto3 that includes bedrock-agentcore client (preview)
+boto3>=1.37.0

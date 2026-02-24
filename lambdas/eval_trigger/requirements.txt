@@ -1,0 +1,2 @@
+# Pinned boto3 that includes bedrock-agentcore + bedrock-agentcore-control clients (preview)
+boto3>=1.37.0
