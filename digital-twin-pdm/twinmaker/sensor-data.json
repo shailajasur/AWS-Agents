@@ -1,0 +1,14 @@
+{
+  "_comment": "Placeholder sensor stream for PUMP-CP-4021. In production these arrive from AWS IoT Core (MQTT) and are stored in a TwinMaker time-series connector (e.g. Timestream). Used to seed the demo and to test the Lambda offline.",
+  "entityId": "PUMP-CP-4021",
+  "componentName": "PumpTelemetry",
+  "samplingIntervalSeconds": 60,
+  "readings": [
+    { "timestamp": "2026-07-08T08:00:00Z", "vibration": 3.4, "temperature": 61, "flow": 98 },
+    { "timestamp": "2026-07-08T08:01:00Z", "vibration": 3.6, "temperature": 62, "flow": 97 },
+    { "timestamp": "2026-07-08T08:02:00Z", "vibration": 3.9, "temperature": 63, "flow": 96 },
+    { "timestamp": "2026-07-08T08:03:00Z", "vibration": 4.3, "temperature": 65, "flow": 95 },
+    { "timestamp": "2026-07-08T08:04:00Z", "vibration": 5.1, "temperature": 68, "flow": 93 },
+    { "timestamp": "2026-07-08T08:05:00Z", "vibration": 6.0, "temperature": 72, "flow": 90 }
+  ]
+}

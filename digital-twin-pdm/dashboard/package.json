@@ -1,0 +1,14 @@
+{
+  "name": "digital-twin-dashboard",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Source + build for the self-contained 2D digital-twin dashboard (../index.html)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@babel/preset-react": "^7.24.0"
+  }
+}

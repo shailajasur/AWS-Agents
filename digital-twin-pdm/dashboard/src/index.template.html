@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Twin · Predictive Maintenance Demo</title>
+
+  <style>
+    :root{
+      --bg:#0b1017; --panel:#121a26; --panel-2:#0f1620; --line:#1e2a3a;
+      --ink:#e8eef7; --muted:#8ea0b8; --faint:#5c6f88;
+      --accent:#2dd4bf; --accent-2:#38bdf8; --amber:#f5b301; --red:#ef4444; --green:#22c55e;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:14px;
+      font-synthesis:none;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+      background:radial-gradient(1200px 700px at 78% -10%,#12212e 0%,var(--bg) 55%) fixed;
+      color:var(--ink);
+      font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    #root{min-height:100%}
+    .wrap{max-width:1440px;margin:0 auto;padding:20px 24px 40px}
+
+    /* ---------- Top bar ---------- */
+    .topbar{display:flex;align-items:center;gap:16px;padding:8px 4px 20px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .logo{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04121a;box-shadow:var(--shadow)}
+    .logo svg{width:24px;height:24px}
+    .title h1{font-size:18px;margin:0;letter-spacing:.2px;font-weight:650}
+    .title p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+    .spacer{flex:1}
+    .badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);
+      border:1px solid var(--line);background:var(--panel-2);padding:7px 12px;border-radius:999px}
+    .badge b{color:var(--ink);font-weight:600}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+    /* ---------- Layout ---------- */
+    .grid{display:grid;grid-template-columns:1.55fr .9fr;gap:18px;align-items:start}
+    @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+    .col{display:flex;flex-direction:column;gap:18px}
+    .card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);
+      border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);
+      margin:0;padding:16px 18px 0;font-weight:650;display:flex;align-items:center;gap:8px}
+    .card .body{padding:16px 18px 18px}
+
+    /* ---------- Asset viewer ---------- */
+    .viewer{position:relative;height:360px;border-radius:12px;overflow:hidden;cursor:pointer;
+      background:radial-gradient(700px 340px at 50% 8%,#13202c,#0c141d);
+      border:1px solid var(--line)}
+    .viewer .grid-floor{position:absolute;inset:0;background-image:
+      linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+      background-size:34px 34px;mask:linear-gradient(#000,transparent 82%)}
+    .viewer svg{position:absolute;inset:0;width:100%;height:100%}
+    .hint{position:absolute;left:14px;bottom:12px;font-size:11.5px;color:var(--faint);
+      background:#0009;border:1px solid var(--line);padding:5px 10px;border-radius:8px;pointer-events:none}
+    .statuschip{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;
+      font-size:12px;font-weight:650;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#0009}
+    .inspector{position:absolute;left:14px;top:14px;width:210px;background:#0b1220ee;border:1px solid var(--line);
+      border-radius:11px;padding:12px 13px;backdrop-filter:blur(4px);font-size:12px}
+    .inspector .r{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+    .inspector .r b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+    .inspector h4{margin:0 0 8px;font-size:12px;letter-spacing:.3px}
+
+    /* ---------- Controls ---------- */
+    .slider{margin:6px 0 18px}
+    .slider .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+    .slider .lab span{font-size:13px;color:var(--ink);font-weight:600}
+    .slider .lab .val{font-variant-numeric:tabular-nums;font-size:13px}
+    .slider .lab .val b{font-size:16px}
+    .slider .lab .unit{color:var(--muted);font-weight:500;font-size:11.5px}
+    input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;outline:none}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+      background:#fff;border:3px solid var(--accent);cursor:pointer;box-shadow:0 2px 6px #0008;margin-top:-1px}
+    .rng-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:5px}
+
+    .whatif{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+    .whatif button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;
+      background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 10px;text-align:left;
+      transition:.15s}
+    .whatif button:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .whatif button.on{border-color:var(--accent);background:#0f2a2a;box-shadow:0 0 0 1px var(--accent) inset}
+    .whatif button small{display:block;color:var(--muted);font-weight:500;font-size:10.5px;margin-top:2px}
+    .whatif .reset{grid-column:1/-1;text-align:center;color:var(--muted)}
+
+    /* ---------- KPIs ---------- */
+    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .kpi{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);display:flex;justify-content:space-between}
+    .kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:6px}
+    .kpi .v small{font-size:14px;font-weight:600;color:var(--muted)}
+    .kpi .delta{font-size:12px;font-weight:650;margin-top:3px}
+    .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px}
+
+    /* ---------- Chart ---------- */
+    .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:2px 18px 0}
+    .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+    .chart-tip{font-size:11.5px;color:var(--faint);padding:0 18px 14px}
+
+    /* ---------- Formula ---------- */
+    .formula{font-family:"Cascadia Code",Consolas,ui-monospace,monospace;font-size:12.5px;line-height:1.9;
+      background:#0a1017;border:1px solid var(--line);border-radius:10px;padding:14px 15px;color:#cde3e0;overflow-x:auto}
+    .formula .c{color:var(--faint)}
+    .formula .op{color:var(--accent-2)}
+    .formula .n{color:var(--amber)}
+    .formula .hl{color:var(--accent);font-weight:700}
+    .subst{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px;font-size:12px}
+    .subst .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0}
+    .subst .row span{color:var(--muted)} .subst .row b{font-variant-numeric:tabular-nums}
+    .footnote{color:var(--faint);font-size:11px;margin-top:20px;text-align:center;line-height:1.7}
+    code.k{background:#0f1c1a;color:var(--accent);border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:11px}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!--APP-INJECT-->
+</body>
+</html>
