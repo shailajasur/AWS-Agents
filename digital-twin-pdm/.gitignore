@@ -1,0 +1,25 @@
+# dependencies
+**/node_modules/
+
+# build output
+**/dist/
+viewer/dist/
+
+# CDK
+cdk/cdk.out/
+cdk/*.js
+cdk/*.d.ts
+!cdk/jest.config.js
+cdk.context.json
+.cdk.staging/
+
+# logs / env / os
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# never commit credentials
+**/.aws/
+*.pem

@@ -1,0 +1,105 @@
+{
+  "specVersion": "1.0",
+  "version": "1",
+  "unit": "meters",
+  "properties": { "environmentPreset": "neutral" },
+  "nodes": [
+    {
+      "name": "PumpModel",
+      "transform": { "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": [1, 1, 1] },
+      "components": [
+        { "type": "ModelRef", "uri": "pump.glb", "modelType": "GLB" }
+      ]
+    },
+    {
+      "name": "VibrationTag",
+      "transform": { "position": [-0.34, 1.1, 0], "rotation": [0, 0, 0], "scale": [1.5, 1.5, 1.5] },
+      "components": [
+        {
+          "type": "Tag",
+          "icon": "iottwinmaker.common.icon:Info",
+          "ruleBasedMapId": "vibrationState",
+          "valueDataBinding": {
+            "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "vibration" }
+          }
+        },
+        {
+          "type": "DataOverlay",
+          "subType": "TextAnnotation",
+          "dataRows": [ { "rowType": "Markdown", "content": "**Vibration**  \n${vibration} mm/s" } ],
+          "valueDataBindings": [
+            { "bindingName": "vibration", "valueDataBinding": { "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "vibration" } } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BearingTempTag",
+      "transform": { "position": [0.55, 1.2, 0], "rotation": [0, 0, 0], "scale": [1.5, 1.5, 1.5] },
+      "components": [
+        {
+          "type": "Tag",
+          "icon": "iottwinmaker.common.icon:Info",
+          "ruleBasedMapId": "temperatureState",
+          "valueDataBinding": {
+            "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "temperature" }
+          }
+        },
+        {
+          "type": "DataOverlay",
+          "subType": "TextAnnotation",
+          "dataRows": [ { "rowType": "Markdown", "content": "**Bearing Temp**  \n${temperature} °C" } ],
+          "valueDataBindings": [
+            { "bindingName": "temperature", "valueDataBinding": { "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "temperature" } } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FlowTag",
+      "transform": { "position": [-0.62, 1.75, 0], "rotation": [0, 0, 0], "scale": [1.5, 1.5, 1.5] },
+      "components": [
+        {
+          "type": "Tag",
+          "icon": "iottwinmaker.common.icon:Info",
+          "ruleBasedMapId": "flowState",
+          "valueDataBinding": {
+            "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "flow" }
+          }
+        },
+        {
+          "type": "DataOverlay",
+          "subType": "TextAnnotation",
+          "dataRows": [ { "rowType": "Markdown", "content": "**Flow**  \n${flow} %" } ],
+          "valueDataBindings": [
+            { "bindingName": "flow", "valueDataBinding": { "dataBindingContext": { "entityId": "PUMP-CP-4021", "componentName": "PumpTelemetry", "propertyName": "flow" } } }
+          ]
+        }
+      ]
+    }
+  ],
+  "rootNodeIndexes": [0, 1, 2, 3],
+  "rules": {
+    "vibrationState": {
+      "statements": [
+        { "expression": "vibration < 5.6",  "target": "iottwinmaker.common.color:#22c55e" },
+        { "expression": "vibration < 8.4",  "target": "iottwinmaker.common.color:#f5b301" },
+        { "expression": "vibration >= 8.4", "target": "iottwinmaker.common.color:#ef4444" }
+      ]
+    },
+    "temperatureState": {
+      "statements": [
+        { "expression": "temperature < 71.7", "target": "iottwinmaker.common.color:#22c55e" },
+        { "expression": "temperature < 88.3", "target": "iottwinmaker.common.color:#f5b301" },
+        { "expression": "temperature >= 88.3","target": "iottwinmaker.common.color:#ef4444" }
+      ]
+    },
+    "flowState": {
+      "statements": [
+        { "expression": "flow > 88.0",  "target": "iottwinmaker.common.color:#22c55e" },
+        { "expression": "flow > 71.5",  "target": "iottwinmaker.common.color:#f5b301" },
+        { "expression": "flow <= 71.5", "target": "iottwinmaker.common.color:#ef4444" }
+      ]
+    }
+  }
+}

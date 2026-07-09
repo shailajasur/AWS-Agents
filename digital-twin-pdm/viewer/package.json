@@ -1,0 +1,32 @@
+{
+  "name": "digital-twin-3d-viewer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity": "^3.1081.0",
+    "@aws-sdk/client-iotsitewise": "^3.1081.0",
+    "@aws-sdk/client-sts": "^3.1081.0",
+    "@aws-sdk/credential-provider-cognito-identity": "^3.972.54",
+    "@iot-app-kit/react-components": "12.5.1",
+    "@iot-app-kit/scene-composer": "12.5.1",
+    "@iot-app-kit/source-iotsitewise": "^12.5.1",
+    "@iot-app-kit/source-iottwinmaker": "12.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "usehooks-ts": "^3.1.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@vitejs/plugin-react": "^4.3.4",
+    "babel-plugin-formatjs": "^11.3.14",
+    "sass-embedded": "^1.100.0",
+    "vite": "^5.4.11",
+    "vite-plugin-node-polyfills": "^0.22.0"
+  }
+}
